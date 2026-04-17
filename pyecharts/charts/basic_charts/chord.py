@@ -42,33 +42,4 @@ class Chord(Chart):
         itemstyle_opts: types.ItemStyle = None,
         emphasis_opts: types.Emphasis = None,
     ):
-        self.options.get("series").append({
-            "type": ChartType.CHORD,
-            "name": series_name,
-            "data": data,
-            "links": links,
-            "clockwise": is_clockwise,
-            "coordinateSystem": coordinate_system,
-            "coordinateSystemUsage": coordinate_system_usage,
-            "coord": coord,
-            "colorBy": color_by,
-            "left": pos_left,
-            "top": pos_top,
-            "right": pos_right,
-            "bottom": pos_bottom,
-            "width": width,
-            "height": height,
-            "center": center,
-            "radius": radius,
-            "startAngle": start_angle,
-            "endAngle": end_angle,
-            "minAngle": min_angle,
-            "padAngle": pad_angle,
-            "tooltip": tooltip_opts,
-            "label": label_opts,
-            "lineStyle": linestyle_opts,
-            "itemStyle": itemstyle_opts,
-            "emphasis": emphasis_opts,
-        })
-
-        return self
+        pass

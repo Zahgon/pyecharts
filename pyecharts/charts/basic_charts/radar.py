@@ -37,46 +37,7 @@ class Radar(Chart):
         angleaxis_opts: types.AngleAxis = None,
         polar_opts: types.Polar = None,
     ):
-        self.options.update(
-            radiusAxis=radiusaxis_opts,
-            angleAxis=angleaxis_opts,
-            polar=polar_opts,
-        )
-
-        indicators = []
-        for s in schema:
-            if isinstance(s, opts.RadarIndicatorItem):
-                s = s.opts
-            indicators.append(s)
-
-        if self.options.get("radar") is None:
-            self.options.update(radar=[])
-
-        self.options.get("radar").append(
-            {
-                "indicator": indicators,
-                "shape": shape,
-                "center": center,
-                "radius": radius,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "calendarIndex": calendar_index,
-                "calendarId": calendar_id,
-                "matrixIndex": matrix_index,
-                "matrixId": matrix_id,
-                "startAngle": start_angle,
-                "name": {"textStyle": textstyle_opts},
-                "splitLine": splitline_opt,
-                "splitArea": splitarea_opt,
-                "axisLine": axisline_opt,
-                "axisTick": axistick_opt,
-                "minorTick": minor_tick_opts,
-                "axisLabel": axislabel_opt,
-                "axisPointer": axispointer_opt,
-            }
-        )
-        return self
+        pass
 
     def add(
         self,
@@ -96,28 +57,4 @@ class Radar(Chart):
         tooltip_opts: types.Tooltip = None,
         emphasis_opts: types.Emphasis = None,
     ):
-        if all([isinstance(d, opts.RadarItem) for d in data]):
-            for a in data:
-                self._append_legend(a.get("name"))
-        else:
-            self._append_legend(series_name)
-        self.options.get("series").append(
-            {
-                "type": ChartType.RADAR,
-                "name": series_name,
-                "data": data,
-                "colorBy": color_by,
-                "symbol": symbol,
-                "label": label_opts,
-                "radarIndex": radar_index,
-                "selectedMode": selected_mode,
-                "zlevel": z_level,
-                "z": z,
-                "itemStyle": {"normal": {"color": color}},
-                "lineStyle": linestyle_opts,
-                "areaStyle": areastyle_opts,
-                "tooltip": tooltip_opts,
-                "emphasis": emphasis_opts,
-            }
-        )
-        return self
+        pass

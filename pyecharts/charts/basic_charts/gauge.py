@@ -48,41 +48,4 @@ class Gauge(Chart):
         itemstyle_opts: types.ItemStyle = None,
         emphasis_opts: types.Emphasis = None,
     ):
-        if center is None:
-            center = ["50%", "50%"]
-
-        self._append_legend(series_name)
-        self.options.get("series").append(
-            {
-                "type": ChartType.GAUGE,
-                "title": title_label_opts,
-                "detail": detail_label_opts,
-                "name": series_name,
-                "min": min_,
-                "max": max_,
-                "splitNumber": split_number,
-                "center": center,
-                "radius": radius,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "calendarIndex": calendar_index,
-                "calendarId": calendar_id,
-                "matrixIndex": matrix_index,
-                "matrixId": matrix_id,
-                "startAngle": start_angle,
-                "endAngle": end_angle,
-                "clockwise": is_clock_wise,
-                "data": [{"name": n, "value": v} for n, v in data_pair],
-                "tooltip": tooltip_opts,
-                "axisLine": axisline_opts,
-                "axisTick": axistick_opts,
-                "axisLabel": axislabel_opts,
-                "progress": progress,
-                "anchor": anchor,
-                "pointer": pointer,
-                "itemStyle": itemstyle_opts,
-                "emphasis": emphasis_opts,
-            }
-        )
-        return self
+        pass

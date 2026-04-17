@@ -29,16 +29,10 @@ class Table(ChartMixin):
         attributes: Optional[dict] = None,
         **kwargs,
     ):
-        attributes = attributes or {"class": "fl-table"}
-        table = PrettyTable(headers, attributes=attributes, **kwargs)
-        for r in rows:
-            table.add_row(r)
-        self.html_content = table.get_html_string()
-        return self
+        pass
 
     def set_global_opts(self, title_opts: Union[ComponentTitleOpts, dict, None] = None):
-        self.title_opts = title_opts
-        return self
+        pass
 
     def render(
         self,
@@ -47,7 +41,7 @@ class Table(ChartMixin):
         env: Optional[Environment] = None,
         **kwargs,
     ) -> str:
-        return engine.render(self, path, template_name, env, **kwargs)
+        pass
 
     def render_embed(
         self,
@@ -55,9 +49,8 @@ class Table(ChartMixin):
         env: Optional[Environment] = None,
         **kwargs,
     ) -> str:
-        return engine.render_embed(self, template_name, env, **kwargs)
+        pass
 
     def render_notebook(self):
         # only notebook env need to re-generate chart_id
-        self.chart_id = uuid.uuid4().hex
-        return engine.render_notebook(self, "nb_components.html", "nb_components.html")
+        pass

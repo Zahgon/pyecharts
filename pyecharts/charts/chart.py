@@ -29,22 +29,10 @@ class Chart(Base):
         dark_mode_bg_color: str = "#100C2A",
     ):
         # [Hard Code Here] The Echarts default Dark Mode Configurations
-        if dark_mode_colors is None:
-            dark_mode_colors = (
-                "#4992ff #7cffb2 #fddd60 #ff6e76 #58d9f9 #05c091 #ff8a45 "
-                "#8d48e3 #dd79ff"
-            ).split()
-        self.options.update(
-            backgroundColor=dark_mode_bg_color,
-            darkMode=True,
-            color=dark_mode_colors,
-        )
-        self.theme = ThemeType.DARK
-        return self
+        pass
 
     def set_colors(self, colors: Sequence[str]):
-        self.options.update(color=colors)
-        return self
+        pass
 
     def set_series_opts(
         self,
@@ -61,54 +49,13 @@ class Chart(Base):
         itemstyle_opts: types.ItemStyle = None,
         **kwargs,
     ):
-        for s in self.options.get("series"):
-            if label_opts:
-                s.update(label=label_opts)
-
-            if linestyle_opts:
-                s.update(lineStyle=linestyle_opts)
-
-            if splitline_opts:
-                s.update(splitLine=splitline_opts)
-
-            if areastyle_opts:
-                s.update(areaStyle=areastyle_opts)
-
-            if axisline_opts:
-                s.update(axisLine=axisline_opts)
-
-            if markpoint_opts:
-                s.update(markPoint=markpoint_opts)
-
-            if markline_opts:
-                s.update(markLine=markline_opts)
-
-            if markarea_opts:
-                s.update(markArea=markarea_opts)
-
-            if effect_opts:
-                s.update(rippleEffect=effect_opts)
-
-            if tooltip_opts:
-                s.update(tooltip=tooltip_opts)
-
-            if itemstyle_opts:
-                s.update(itemStyle=itemstyle_opts)
-
-            if len(kwargs) > 0:
-                s.update(kwargs)
-
-        return self
+        pass
 
     def _append_legend(self, name):
-        self.options.get("legend")[0].get("data").append(name)
+        pass
 
     def _append_color(self, color: Optional[str]):
-        if color:
-            if self.options.get("color"):
-                self.options.get("color").append(color)
-            else:
-                self.options.update(color=[color])
+        pass
 
     def set_global_opts(
         self,
@@ -126,43 +73,7 @@ class Chart(Base):
         matrix_opts: types.Matrix = None,
         thumbnail_opts: types.Thumbnail = None,
     ):
-        if tooltip_opts is None:
-            tooltip_opts = opts.TooltipOpts(
-                formatter=ToolTipFormatterType.get(self._chart_type, None)
-            )
-
-        self.options.update(
-            title=title_opts,
-            toolbox=toolbox_opts,
-            tooltip=tooltip_opts,
-            visualMap=visualmap_opts,
-            dataZoom=datazoom_opts,
-            graphic=graphic_opts,
-            axisPointer=axispointer_opts,
-            matrix=matrix_opts,
-            thumbnail=thumbnail_opts,
-        )
-
-        if brush_opts is not None:
-            self.options.update(brush=brush_opts)
-
-        if isinstance(legend_opts, opts.LegendOpts):
-            legend_opts = legend_opts.opts
-        for _s in self.options["legend"]:
-            # _s.update(legend_opts)
-            _s.update(**{k: v for k, v in legend_opts.items() if v is not None})
-
-        if xaxis_opts and self.options.get("xAxis", None):
-            if isinstance(xaxis_opts, opts.AxisOpts):
-                xaxis_opts = xaxis_opts.opts
-            self.options["xAxis"][0].update(xaxis_opts)
-
-        if yaxis_opts and self.options.get("yAxis", None):
-            if isinstance(yaxis_opts, opts.AxisOpts):
-                yaxis_opts = yaxis_opts.opts
-            self.options["yAxis"][0].update(yaxis_opts)
-
-        return self
+        pass
 
     def add_dataset(
         self,
@@ -174,33 +85,7 @@ class Chart(Base):
         from_dataset_id: types.Optional[types.Numeric] = None,
         from_transform_result: types.Optional[types.Numeric] = None,
     ):
-        if self.options.get("dataset") is not None:
-            self.options.get("dataset").append(
-                {
-                    "source": source,
-                    "dimensions": dimensions,
-                    "sourceHeader": source_header,
-                    "transform": transform,
-                    "fromDatasetIndex": from_dataset_index,
-                    "fromDatasetId": from_dataset_id,
-                    "fromTransformResult": from_transform_result,
-                }
-            )
-        else:
-            self.options.update(
-                dataset=[
-                    {
-                        "source": source,
-                        "dimensions": dimensions,
-                        "sourceHeader": source_header,
-                        "transform": transform,
-                        "fromDatasetIndex": from_dataset_index,
-                        "fromDatasetId": from_dataset_id,
-                        "fromTransformResult": from_transform_result,
-                    }
-                ]
-            )
-        return self
+        pass
 
 
 class RectChart(Chart):
@@ -218,45 +103,16 @@ class RectChart(Chart):
         xaxis: types.Axis = None,
         yaxis: types.Axis = None,
     ):
-        if xaxis is not None:
-            if isinstance(xaxis, opts.AxisOpts):
-                xaxis = xaxis.opts
-            xaxis.update(data=xaxis_data)
-            self.options["xAxis"].append(xaxis)
-        if yaxis is not None:
-            if isinstance(yaxis, opts.AxisOpts):
-                yaxis = yaxis.opts
-            self.options["yAxis"].append(yaxis)
-        return self
+        pass
 
     def add_xaxis(self, xaxis_data: Sequence):
-        self.options["xAxis"][0].update(data=xaxis_data)
-        self._xaxis_data = xaxis_data
-        return self
+        pass
 
     def reversal_axis(self):
-        self.options["yAxis"][0]["data"] = self._xaxis_data
-        self.options["xAxis"][0]["data"] = None
-        return self
+        pass
 
     def overlap(self, chart: Base):
-        self.options.get("legend")[0].get("data").extend(
-            chart.options.get("legend")[0].get("data")
-        )
-        if self.options.get("legend")[0].get("selected") is not None:
-            self.options.get("legend")[0].get("selected").update(
-                chart.options.get("legend")[0].get("selected")
-            )
-        self.options.get("series").extend(chart.options.get("series"))
-        # to merge colors of chart
-        chart_colors = chart.options.get("color")
-        if self.options.get("color") is None:
-            if chart_colors:
-                self.options.update(color=chart_colors)
-        else:
-            if chart_colors:
-                self.options.get("color").extend(chart_colors)
-        return self
+        pass
 
 
 class Chart3D(Chart):
@@ -302,36 +158,7 @@ class Chart3D(Chart):
         width: types.Union[str, types.Numeric] = "auto",
         height: types.Union[str, types.Numeric] = "auto",
     ):
-        self.options.update(
-            globe={
-                "show": is_show,
-                "globeRadius": globe_radius,
-                "globeOuterRadius": globe_outer_radius,
-                "environment": environment,
-                "baseTexture": base_texture,
-                "heightTexture": height_texture,
-                "displacementTexture": displacement_texture,
-                "displacementScale": displacement_scale,
-                "displacementQuality": displacement_quality,
-                "shading": shading,
-                "realisticMaterial": realistic_material_opts,
-                "lambertMaterial": lambert_material_opts,
-                "colorMaterial": color_material_opts,
-                "light": light_opts,
-                "postEffect": post_effect_opts,
-                "temporalSuperSampling": {"enable": is_enable_super_sampling},
-                "viewControl": view_control_opts,
-                "layers": layers,
-                "zlevel": z_level,
-                "left": pos_left,
-                "top": pos_top,
-                "right": pos_right,
-                "bottom": pos_bottom,
-                "width": width,
-                "height": height,
-            }
-        )
-        return self
+        pass
 
 
 class ThreeAxisChart(Chart3D):
@@ -356,47 +183,4 @@ class ThreeAxisChart(Chart3D):
         equation: types.Optional[dict] = None,
         parametric_equation: types.Optional[dict] = None,
     ):
-        self.options.get("legend")[0].get("data").append(series_name)
-        self.options.update(
-            xAxis3D=xaxis3d_opts,
-            yAxis3D=yaxis3d_opts,
-            zAxis3D=zaxis3d_opts,
-            grid3D=grid3d_opts,
-        )
-
-        if self._3d_chart_type == "surface":
-            self.options.get("series").append(
-                {
-                    "type": self._3d_chart_type,
-                    "name": series_name,
-                    "coordinateSystem": coordinate_system,
-                    "data": data,
-                    "label": label_opts,
-                    "shading": shading,
-                    "grid3DIndex": grid_3d_index,
-                    "itemStyle": itemstyle_opts,
-                    "parametric": is_parametric,
-                    "wireframe": {
-                        "show": is_show_wire_frame,
-                        "lineStyle": wire_frame_line_style_opts,
-                    },
-                    "equation": equation,
-                    "parametricEquation": parametric_equation,
-                }
-            )
-        else:
-            self.options.get("series").append(
-                {
-                    "type": self._3d_chart_type,
-                    "name": series_name,
-                    "coordinateSystem": coordinate_system,
-                    "data": data,
-                    "label": label_opts,
-                    "shading": shading,
-                    "grid3DIndex": grid_3d_index,
-                    "itemStyle": itemstyle_opts,
-                    "emphasis": emphasis_opts,
-                    "encode": encode,
-                }
-            )
-        return self
+        pass

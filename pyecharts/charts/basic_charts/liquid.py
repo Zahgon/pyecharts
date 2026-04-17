@@ -35,31 +35,4 @@ class Liquid(Chart):
         tooltip_opts: types.Tooltip = None,
         label_opts: types.Label = opts.LabelOpts(font_size=50, position="inside"),
     ):
-        _animation_dur, _animation_dur_update = 2000, 1000
-        if not is_animation:
-            _animation_dur, _animation_dur_update = 0, 0
-
-        color = color or ["#294D99", "#156ACF", "#1598ED", "#45BDFF"]
-
-        self.options.get("series").append(
-            {
-                "type": ChartType.LIQUID,
-                "name": series_name,
-                "data": data,
-                "waveAnimation": is_animation,
-                "animationDuration": _animation_dur,
-                "animationDurationUpdate": _animation_dur_update,
-                "color": color,
-                "shape": shape,
-                "backgroundStyle": {"color": background_color},
-                "outline": {
-                    "show": is_outline_show,
-                    "borderDistance": outline_border_distance,
-                    "itemStyle": outline_itemstyle_opts,
-                },
-                "tooltip": tooltip_opts,
-                "label": label_opts,
-                "center": center,
-            }
-        )
-        return self
+        pass

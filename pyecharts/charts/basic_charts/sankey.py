@@ -50,43 +50,4 @@ class Sankey(Chart):
         itemstyle_opts: types.ItemStyle = None,
         emphasis_opts: types.Emphasis = None,
     ):
-        self._append_legend(series_name)
-        self.options.get("series").append(
-            {
-                "type": ChartType.SANKEY,
-                "name": series_name,
-                "data": nodes,
-                "links": links,
-                "left": pos_left,
-                "top": pos_top,
-                "right": pos_right,
-                "bottom": pos_bottom,
-                "width": width,
-                "height": height,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "calendarIndex": calendar_index,
-                "calendarId": calendar_id,
-                "matrixIndex": matrix_index,
-                "matrixId": matrix_id,
-                "nodeWidth": node_width,
-                "nodeGap": node_gap,
-                "nodeAlign": node_align,
-                "layoutIterations": layout_iterations,
-                "orient": orient,
-                "draggable": is_draggable,
-                "center": center,
-                "zoom": zoom,
-                "roam": is_roam,
-                "roamTrigger": roam_trigger,
-                "edgeLabel": edge_label_opt,
-                "levels": levels,
-                "label": label_opts,
-                "lineStyle": linestyle_opt,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "emphasis": emphasis_opts,
-            }
-        )
-        return self
+        pass

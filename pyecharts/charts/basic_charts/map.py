@@ -55,72 +55,9 @@ class MapMixin:
         emphasis_label_opts: types.Label = None,
         emphasis_itemstyle_opts: types.ItemStyle = None,
     ):
-        self.js_dependencies.add(maptype)
-        self._geo_json_name = maptype
-
-        if isinstance(data_pair[0], opts.MapItem):
-            data = data_pair
-        else:
-            data = [{"name": n, "value": v} for n, v in data_pair]
-
-        scale_limit: types.Optional[dict] = {
-            "min": min_scale_limit,
-            "max": max_scale_limit,
-        }
-        if min_scale_limit is None and max_scale_limit is None:
-            scale_limit = None
-
-        self._append_legend(series_name)
-        self.options.get("series").append(
-            {
-                "type": ChartType.MAP,
-                "name": series_name,
-                "symbol": symbol,
-                "label": label_opts,
-                "map": maptype,
-                "data": data,
-                "roam": is_roam,
-                "aspectScale": aspect_scale,
-                "boundingCoords": bounding_coords,
-                "scaleLimit": scale_limit,
-                "nameProperty": name_property,
-                "selectedMode": selected_mode,
-                "center": center,
-                "zoom": zoom,
-                "nameMap": name_map,
-                "zlevel": z_level,
-                "z": z,
-                "left": pos_left,
-                "top": pos_top,
-                "right": pos_right,
-                "bottom": pos_bottom,
-                "geoIndex": geo_index,
-                "geoId": geo_id,
-                "seriesLayoutBy": series_layout_by,
-                "datasetIndex": dataset_index,
-                "mapValueCalculation": map_value_calculation,
-                "showLegendSymbol": is_map_symbol_show,
-                "layoutCenter": layout_center,
-                "layoutSize": layout_size,
-                "preserveAspect": is_preserve_aspect,
-                "preserveAspectAlign": preserve_aspect_align,
-                "preserveAspectVerticalAlign": preserve_aspect_vertical_align,
-                "clip": is_clip,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "emphasis": {
-                    "label": emphasis_label_opts,
-                    "itemStyle": emphasis_itemstyle_opts,
-                },
-            }
-        )
-        return self
+        pass
 
 
 class Map(Chart, MapMixin):
     def add_geo_json(self, geo_json: dict):
-        self._geo_json = geo_json
-        return self
+        pass

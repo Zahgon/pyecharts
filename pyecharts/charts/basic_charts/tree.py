@@ -21,16 +21,7 @@ class Tree(Chart):
         :param data: 节点数据
         :param interval: 指定间隔
         """
-        if interval <= 0:
-            return data
-        if data and isinstance(data, list):
-            for d in data:
-                children = d.get("children", None)
-                if children and interval > 0:
-                    for index, value in enumerate(children):
-                        if index % interval == 0:
-                            value.update(collapsed="false")
-            return data
+        pass
 
     def add(
         self,
@@ -72,45 +63,4 @@ class Tree(Chart):
         blur_opts: types.Blur = None,
         select_opts: types.Select = None,
     ):
-        _data = self._set_collapse_interval(data, collapse_interval)
-        self.options.get("series").append(
-            {
-                "type": ChartType.TREE,
-                "name": series_name,
-                "data": _data,
-                "left": pos_left,
-                "right": pos_right,
-                "top": pos_top,
-                "bottom": pos_bottom,
-                "width": width,
-                "height": height,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "calendarIndex": calendar_index,
-                "calendarId": calendar_id,
-                "matrixIndex": matrix_index,
-                "matrixId": matrix_id,
-                "center": center,
-                "zoom": zoom,
-                "symbol": symbol,
-                "symbolSize": symbol_size,
-                "edgeShape": edge_shape,
-                "edgeForkPosition": edge_fork_position,
-                "roam": is_roam,
-                "roamTrigger": roam_trigger,
-                "expandAndCollapse": is_expand_and_collapse,
-                "initialTreeDepth": initial_tree_depth,
-                "layout": layout,
-                "orient": orient,
-                "label": label_opts,
-                "leaves": leaves_opts,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "emphasis": emphasis_opts,
-                "selectedMode": selected_mode,
-                "blur": blur_opts,
-                "select": select_opts,
-            }
-        )
-        return self
+        pass

@@ -57,42 +57,4 @@ class HeatMap(RectChart):
         z: types.Numeric = 2,
         encode: types.Union[types.JSFunc, dict, None] = None,
     ):
-        self._append_legend(series_name)
-        self.options.get("yAxis")[0].update(data=yaxis_data)
-        self.options.get("series").append(
-            {
-                "type": ChartType.HEATMAP,
-                "name": series_name,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "xAxisIndex": xaxis_index,
-                "xAxisId": xaxis_id,
-                "yAxisIndex": yaxis_index,
-                "yAxisId": yaxis_id,
-                "geoIndex": geo_index,
-                "geoId": geo_id,
-                "calendarIndex": calendar_index,
-                "calendarId": calendar_id,
-                "matrixIndex": matrix_index,
-                "matrixId": matrix_id,
-                "datasetIndex": dataset_index,
-                "pointSize": point_size,
-                "blurSize": blur_size,
-                "minOpacity": min_opacity,
-                "maxOpacity": max_opacity,
-                "data": value,
-                "label": label_opts,
-                "markLine": markline_opts,
-                "markPoint": markpoint_opts,
-                "markArea": markarea_opts,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "emphasis": emphasis_opts,
-                "selectedMode": selected_mode,
-                "zlevel": z_level,
-                "z": z,
-                "encode": encode,
-            }
-        )
-        return self
+        pass

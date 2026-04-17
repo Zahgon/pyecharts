@@ -8,7 +8,7 @@ class HTML:
         self.data = data
 
     def _repr_html_(self):
-        return self.data
+        pass
 
     def __html__(self):
         return self._repr_html_()
@@ -55,32 +55,7 @@ class Javascript:
         self.javascript_contents = dict()
 
     def _repr_javascript_(self):
-        r = ""
-        for c in self.css:
-            r += _css_t % c
-        for d in self.lib:
-            r += _lib_t1 % d
-        r += self.data
-        r += _lib_t2 * len(self.lib)
-        return r
+        pass
 
     def load_javascript_contents(self):
-        for lib in self.lib:
-            parsed_url = urlparse(lib)
-
-            host: str = str(parsed_url.hostname)
-            port: int = parsed_url.port
-            path: str = parsed_url.path
-
-            resp: Optional[http.client.HTTPResponse] = None
-            try:
-                conn = http.client.HTTPSConnection(host, port)
-                conn.request("GET", path)
-                resp = conn.getresponse()
-                if resp.status != 200:
-                    raise RuntimeError("Cannot load JavaScript lib: %s" % lib)
-                self.javascript_contents[lib] = resp.read().decode("utf-8")
-            finally:
-                if resp is not None:
-                    resp.close()
-        return self
+        pass

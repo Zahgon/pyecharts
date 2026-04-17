@@ -10,10 +10,10 @@ class BasicOpts:
     __slots__ = ("opts",)
 
     def update(self, **kwargs):
-        self.opts.update(kwargs)
+        pass
 
     def get(self, key: str) -> Any:
-        return self.opts.get(key)
+        pass
 
 
 class AnimationOpts(BasicOpts):

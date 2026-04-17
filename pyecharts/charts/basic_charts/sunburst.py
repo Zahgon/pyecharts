@@ -42,38 +42,4 @@ class Sunburst(Chart):
         tooltip_opts: types.Tooltip = None,
         emphasis_opts: types.Emphasis = None,
     ):
-        if not center:
-            center = ["50%", "50%"]
-        if not radius:
-            radius = ["0%", "75%"]
-
-        self.options.get("series").append(
-            {
-                "type": ChartType.SUNBURST,
-                "name": series_name,
-                "data": data_pair,
-                "center": center,
-                "radius": radius,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "calendarIndex": calendar_index,
-                "calendarId": calendar_id,
-                "matrixIndex": matrix_index,
-                "matrixId": matrix_id,
-                "highlightPolicy": highlight_policy,
-                "nodeClick": node_click,
-                "sort": sort_,
-                "renderLabelForZeroData": is_render_label_for_zero_data,
-                "clockwise": is_clockwise,
-                "startAngle": start_angle,
-                "levels": levels,
-                "label": label_opts,
-                "labelLine": label_line_opts,
-                "labelLayout": label_layout_opts,
-                "itemStyle": itemstyle_opts,
-                "tooltip": tooltip_opts,
-                "emphasis": emphasis_opts,
-            }
-        )
-        return self
+        pass

@@ -44,38 +44,4 @@ class PictorialBar(RectChart):
         encode: types.Union[types.JsCode, dict] = None,
         emphasis_opts: types.Emphasis = None,
     ):
-        self._append_color(color)
-        self._append_legend(series_name)
-        self.options.get("series").append(
-            {
-                "type": ChartType.PICTORIALBAR,
-                "symbol": symbol,
-                "symbolSize": symbol_size,
-                "symbolPosition": symbol_pos,
-                "symbolOffset": symbol_offset,
-                "symbolRotate": symbol_rotate,
-                "symbolRepeat": symbol_repeat,
-                "symbolRepeatDirection": symbol_repeat_direction,
-                "symbolMargin": symbol_margin,
-                "symbolClip": is_symbol_clip,
-                "name": series_name,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "xAxisIndex": xaxis_index,
-                "xAxisId": xaxis_id,
-                "yAxisIndex": yaxis_index,
-                "yAxisId": yaxis_id,
-                "data": y_axis,
-                "barCategoryGap": category_gap,
-                "barGap": gap,
-                "label": label_opts,
-                "markPoint": markpoint_opts,
-                "markLine": markline_opts,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "encode": encode,
-                "emphasis": emphasis_opts,
-            }
-        )
-        return self
+        pass

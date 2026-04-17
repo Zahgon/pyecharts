@@ -321,10 +321,7 @@ class ComponentTitleOpts:
         self._convert_dict_to_string(title_style, subtitle_style)
 
     def _convert_dict_to_string(self, title_style: dict, subtitle_style: dict):
-        for k, v in title_style.items():
-            self.title_style += '{}="{}" '.format(k, v)
-        for k, v in subtitle_style.items():
-            self.subtitle_style += '{}="{}" '.format(k, v)
+        pass
 
 
 class PageLayoutOpts(BasicOpts):

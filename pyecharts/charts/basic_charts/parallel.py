@@ -25,18 +25,7 @@ class Parallel(Chart):
         schema: types.Sequence[types.Union[opts.ParallelAxisOpts, dict]],
         parallel_opts: types.Union[opts.ParallelOpts, dict, None] = None,
     ):
-        sc = []
-        for s in schema:
-            if isinstance(s, opts.ParallelAxisOpts):
-                s = s.opts
-            sc.append(s)
-        self.options.update(parallelAxis=sc)
-
-        if parallel_opts:
-            if isinstance(parallel_opts, opts.ParallelOpts):
-                parallel_opts = parallel_opts.opts
-            self.options.update(parallel=parallel_opts)
-        return self
+        pass
 
     def add(
         self,
@@ -60,28 +49,4 @@ class Parallel(Chart):
         itemstyle_opts: types.ItemStyle = None,
         emphasis_opts: types.Emphasis = None,
     ):
-        self._append_legend(series_name)
-        self.options.get("series").append(
-            {
-                "type": ChartType.PARALLEL,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "parallelIndex": parallel_index,
-                "parallelId": parallel_id,
-                "colorBy": color_by,
-                "inactiveOpacity": inactive_opacity,
-                "activeOpacity": active_opacity,
-                "realTime": is_realtime,
-                "zlevel": z_level,
-                "z": z,
-                "lineStyle": linestyle_opts,
-                "name": series_name,
-                "data": data,
-                "smooth": is_smooth,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "emphasis": emphasis_opts,
-            }
-        )
-        return self
+        pass

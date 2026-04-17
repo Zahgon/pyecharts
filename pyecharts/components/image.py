@@ -21,17 +21,10 @@ class Image(ChartMixin):
         self.chart_id: str = uuid.uuid4().hex
 
     def add(self, src: str, style_opts: Optional[dict] = None):
-        html_tag_args = ""
-        html_tag_args += 'src="{}" '.format(src)
-        if style_opts:
-            for k, v in style_opts.items():
-                html_tag_args += '{}="{}" '.format(k, v)
-        self.html_content = html_tag_args
-        return self
+        pass
 
     def set_global_opts(self, title_opts: Union[ComponentTitleOpts, dict, None] = None):
-        self.title_opts = title_opts
-        return self
+        pass
 
     def render(
         self,
@@ -40,7 +33,7 @@ class Image(ChartMixin):
         env: Optional[Environment] = None,
         **kwargs,
     ) -> str:
-        return engine.render(self, path, template_name, env, **kwargs)
+        pass
 
     def render_embed(
         self,
@@ -48,9 +41,8 @@ class Image(ChartMixin):
         env: Optional[Environment] = None,
         **kwargs,
     ) -> str:
-        return engine.render_embed(self, template_name, env, **kwargs)
+        pass
 
     def render_notebook(self):
         # only notebook env need to re-generate chart_id
-        self.chart_id = uuid.uuid4().hex
-        return engine.render_notebook(self, "nb_components.html", "nb_components.html")
+        pass

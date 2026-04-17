@@ -37,34 +37,4 @@ class ThemeRiver(Chart):
         itemstyle_opts: types.ItemStyle = None,
         emphasis_opts: types.Emphasis = None,
     ):
-        for n in series_name:
-            self._append_legend(n)
-
-        self.options.get("series").append(
-            {
-                "type": ChartType.THEMERIVER,
-                "name": series_name,
-                "data": data,
-                "colorBy": color_by,
-                "left": pos_left,
-                "top": pos_top,
-                "right": pos_right,
-                "bottom": pos_bottom,
-                "width": width,
-                "height": height,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "singleAxisIndex": single_axis_index,
-                "singleAxisId": single_axis_id,
-                "boundaryGap": boundary_gap,
-                "label": label_opts,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "emphasis": emphasis_opts,
-            }
-        )
-
-        self.options.update(singleAxis=singleaxis_opts)
-        self.options.get("tooltip").update(trigger="axis")
-        return self
+        pass

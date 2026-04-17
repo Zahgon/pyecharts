@@ -59,98 +59,10 @@ class Timeline(Base):
         matrix_index: types.Optional[types.Numeric] = None,
         matrix_id: types.Optional[types.Numeric] = None,
     ):
-        self.options.get("baseOption").get("timeline").update(
-            {
-                "axisType": axis_type,
-                "currentIndex": current_index,
-                "orient": orient,
-                "autoPlay": is_auto_play,
-                "controlPosition": control_position,
-                "loop": is_loop_play,
-                "rewind": is_rewind_play,
-                "show": is_timeline_show,
-                "inverse": is_inverse,
-                "symbol": symbol,
-                "symbolSize": symbol_size,
-                "playInterval": play_interval,
-                "left": pos_left,
-                "right": pos_right,
-                "top": pos_top,
-                "bottom": pos_bottom,
-                "width": width,
-                "height": height,
-                "lineStyle": linestyle_opts,
-                "label": label_opts,
-                "itemStyle": itemstyle_opts,
-                "graphic": graphic_opts,
-                "checkpointStyle": checkpointstyle_opts,
-                "controlStyle": controlstyle_opts,
-                "progress": {
-                    "lineStyle": progress_linestyle_opts,
-                    "itemStyle": progress_itemstyle_opts,
-                    "label": progress_label_opts,
-                },
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "calendarIndex": calendar_index,
-                "calendarId": calendar_id,
-                "matrixIndex": matrix_index,
-                "matrixId": matrix_id,
-            }
-        )
-        return self
+        pass
 
     def add(self, chart: Base, time_point: str):
-        for dep in chart.js_dependencies.items:
-            self.js_dependencies.add(dep)
-        self._time_points.append(time_point)
-
-        self.options.get("baseOption").get("timeline").update(data=self._time_points)
-        self.options.get("options").append(
-            {
-                "backgroundColor": chart.options.get("backgroundColor"),
-                "legend": chart.options.get("legend"),
-                "series": chart.options.get("series"),
-                "xAxis": chart.options.get("xAxis"),
-                "yAxis": chart.options.get("yAxis"),
-                "title": chart.options.get("title"),
-                "tooltip": chart.options.get("tooltip"),
-                "visualMap": chart.options.get("visualMap"),
-                "color": chart.options.get("color"),
-                "graphic": chart.options.get("graphic"),
-                "bmap": chart.options.get("bmap"),
-                "toolbox": chart.options.get("toolbox"),
-                "dataset": chart.options.get("dataset"),
-                "radiusAxis": chart.options.get("radiusAxis"),
-                "angleAxis": chart.options.get("angleAxis"),
-                "xAxis3D": chart.options.get("xAxis3D"),
-                "yAxis3D": chart.options.get("yAxis3D"),
-                "zAxis3D": chart.options.get("zAxis3D"),
-                "grid3D": chart.options.get("grid3D"),
-            }
-        )
-        self.__check_components(chart)
-        self.options.get("baseOption").update(series=chart.options.get("series"))
-        return self
+        pass
 
     def __check_components(self, chart: Base):
-        components = [
-            "grid",
-            "xAxis",
-            "yAxis",
-            "polar",
-            "radiusAxis",
-            "geo",
-            "angleAxis",
-            "radar",
-            "visualMap",
-            "dataZoom",
-            "parallelAxis",
-            "legend",
-        ]
-
-        for component in components:
-            c = chart.options.get(component, None)
-            if c is not None:
-                self.options.get("baseOption").update({component: c})
+        pass

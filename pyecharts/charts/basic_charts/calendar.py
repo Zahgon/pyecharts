@@ -35,28 +35,4 @@ class Calendar(Chart):
         emphasis_opts: types.Emphasis = None,
         **other_calendar_opts,
     ):
-        if calendar_opts:
-            if self.options.get("calendar"):
-                self.options.get("calendar").append(calendar_opts)
-            else:
-                self.options.update(calendar=[calendar_opts])
-
-        if visualmap_opts:
-            self.options.update(visualMap=visualmap_opts)
-
-        self._append_legend(series_name)
-        self.options.get("series").append(
-            {
-                "type": type_,
-                "coordinateSystem": "calendar",
-                "calendarIndex": calendar_index,
-                "name": series_name,
-                "data": yaxis_data,
-                "label": label_opts,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "emphasis": emphasis_opts,
-                **other_calendar_opts,
-            }
-        )
-        return self
+        pass

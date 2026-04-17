@@ -57,38 +57,4 @@ class Kline(RectChart):
         z_level: types.Numeric = 0,
         z: types.Numeric = 2,
     ):
-        self._append_legend(series_name)
-        self.options.get("series").append(
-            {
-                "type": ChartType.KLINE,
-                "name": series_name,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "colorBy": color_by,
-                "legendHoverLink": is_legend_hover_link,
-                "hoverAnimation": is_hover_animation,
-                "layout": layout,
-                "barWidth": bar_width,
-                "barMinWidth": bar_min_width,
-                "barMaxWidth": bar_max_width,
-                "xAxisIndex": xaxis_index,
-                "xAxisId": xaxis_id,
-                "yAxisIndex": yaxis_index,
-                "yAxisId": yaxis_id,
-                "data": y_axis,
-                "markPoint": markpoint_opts,
-                "markLine": markline_opts,
-                "markArea": markarea_opts,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "emphasis": emphasis_opts,
-                "selectedMode": selected_mode,
-                "large": is_large,
-                "encode": encode,
-                "clip": is_clip,
-                "zlevel": z_level,
-                "z": z,
-            }
-        )
-        return self
+        pass

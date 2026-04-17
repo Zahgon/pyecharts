@@ -49,68 +49,8 @@ class Boxplot(RectChart):
         select_opts: types.Select = None,
         encode: types.Union[types.JSFunc, dict, None] = None,
     ):
-        if box_width is None:
-            box_width = [7, 50]
-
-        self._append_legend(series_name)
-        self.options.get("series").append(
-            {
-                "type": chart_type,
-                "name": series_name,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "xAxisIndex": xaxis_index,
-                "xAxisId": xaxis_id,
-                "yAxisIndex": yaxis_index,
-                "yAxisId": yaxis_id,
-                "datasetIndex": dataset_index,
-                "colorBy": color_by,
-                "legendHoverLink": is_legend_hover_link,
-                "hoverAnimation": is_hover_animation,
-                "layout": layout,
-                "boxWidth": box_width,
-                "selectedMode": selected_mode,
-                "dimensions": dimensions,
-                "data": y_axis,
-                "label": label_opts,
-                "markPoint": markpoint_opts,
-                "markLine": markline_opts,
-                "markArea": markarea_opts,
-                "zlevel": z_level,
-                "z": z,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "emphasis": emphasis_opts,
-                "blur": blur_opts,
-                "select": select_opts,
-                "encode": encode,
-            }
-        )
-        return self
+        pass
 
     @staticmethod
     def prepare_data(items):
-        data = []
-        for item in items:
-            if not item:
-                data.append([])
-            try:
-                d, res = sorted(item), []
-                for i in range(1, 4):
-                    n = i * (len(d) + 1) / 4
-                    k = int(n)
-                    m = n - k
-                    if m == 0:
-                        res.append(d[k - 1])
-                    elif m == 1 / 4:
-                        res.append(d[k - 1] * 0.75 + d[k] * 0.25)
-                    elif m == 1 / 2:
-                        res.append(d[k - 1] * 0.50 + d[k] * 0.50)
-                    elif m == 3 / 4:
-                        res.append(d[k - 1] * 0.25 + d[k] * 0.75)
-                data.append([d[0]] + res + [d[-1]])
-            except TypeError:
-                # one of the item element is None
-                data.append([])
-        return data
+        pass

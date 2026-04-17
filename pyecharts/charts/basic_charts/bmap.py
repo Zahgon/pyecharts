@@ -30,19 +30,7 @@ class BMap(GeoChartBase):
         self._is_ignore_nonexistent_coord = is_ignore_nonexistent_coord
 
     def _feed_data(self, data_pair: types.Sequence, type_: str) -> types.Sequence:
-        result = []
-        type_list = [ChartType.LINES, ChartType.CUSTOM]
-        if type_ in type_list:
-            result = data_pair
-        else:
-            for n, v in data_pair:
-                try:
-                    lng, lat = self.get_coordinate(n)
-                    result.append({"name": n, "value": [lng, lat, v]})
-                except TypeError as err:
-                    if self._is_ignore_nonexistent_coord is not True:
-                        raise NonexistentCoordinatesException(err, (n, v))
-        return result
+        pass
 
     def add_schema(
         self,
@@ -52,18 +40,7 @@ class BMap(GeoChartBase):
         is_roam: bool = True,
         map_style: types.Optional[dict] = None,
     ):
-        self.js_dependencies.add(
-            BAIDU_MAP_API.format(baidu_ak), BAIDU_MAP_GETSCRIPT.format(baidu_ak)
-        )
-        self.options.update(
-            bmap={
-                "center": center,
-                "zoom": zoom,
-                "roam": is_roam,
-                "mapStyle": map_style,
-            }
-        )
-        return self
+        pass
 
     def add_control_panel(
         self,
@@ -74,19 +51,4 @@ class BMap(GeoChartBase):
         copyright_control_opts: types.BMapCopyrightType = None,
         geo_location_control_opts: types.BMapGeoLocationControl = None,
     ):
-        panel_options = [
-            navigation_control_opts,
-            overview_map_opts,
-            scale_control_opts,
-            maptype_control_opts,
-            copyright_control_opts,
-            geo_location_control_opts,
-        ]
-
-        for panel in panel_options:
-            if panel is not None:
-                fns = panel.get("functions")
-                for fn in fns:
-                    self.bmap_js_functions.add(fn)
-
-        return self
+        pass

@@ -45,50 +45,19 @@ class _Faker:
     days_values = [random.randint(1, 30) for _ in range(30)]
 
     def choose(self) -> list:
-        return random.choice(
-            [
-                self.clothes,
-                self.drinks,
-                self.phones,
-                self.fruits,
-                self.animal,
-                self.dogs,
-                self.week,
-            ]
-        )
+        pass
 
     @staticmethod
     def values(start: int = 20, end: int = 150) -> list:
-        return [random.randint(start, end) for _ in range(7)]
+        pass
 
     @staticmethod
     def rand_color() -> str:
-        return random.choice(
-            [
-                "#c23531",
-                "#2f4554",
-                "#61a0a8",
-                "#d48265",
-                "#749f83",
-                "#ca8622",
-                "#bda29a",
-                "#6e7074",
-                "#546570",
-                "#c4ccd3",
-                "#f05b72",
-                "#444693",
-                "#726930",
-                "#b2d235",
-                "#6d8346",
-                "#ac6767",
-                "#1d953f",
-                "#6950a1",
-            ]
-        )
+        pass
 
     @staticmethod
     def img_path(path: str, prefix: str = "images") -> str:
-        return os.path.join(prefix, path)
+        pass
 
 
 Faker = _Faker()
@@ -99,4 +68,4 @@ class Collector:
 
     @staticmethod
     def funcs(fn):
-        Collector.charts.append((fn, fn.__name__))
+        pass

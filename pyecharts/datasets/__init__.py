@@ -29,47 +29,7 @@ class FuzzyDict(dict):
         if stop_on_first is True then the method returns as soon
         as it finds the first item
         """
-
-        # if the item is in the dictionary then just return it
-        if self._dict_contains(lookfor):
-            return True, lookfor, self._dict_getitem(lookfor), 1
-
-        # set up the fuzzy matching tool
-        ratio_calc = difflib.SequenceMatcher()
-        ratio_calc.set_seq1(lookfor)
-
-        # test each key in the dictionary
-        best_ratio = 0
-        best_match = None
-        best_key = None
-        for key in self:
-            # if the current key is not a string
-            # then we just skip it
-            try:
-                # set up the SequenceMatcher with other text
-                ratio_calc.set_seq2(key)
-            except TypeError:
-                continue
-
-            # we get an error here if the item to look for is not a
-            # string - if it cannot be fuzzy matched and we are here
-            # this it is definitely not in the dictionary
-            try:
-                # calculate the match value
-                ratio = ratio_calc.ratio()
-            except TypeError:
-                break
-
-            # if this is the best ratio so far - save it and the value
-            if ratio > best_ratio:
-                best_ratio = ratio
-                best_key = key
-                best_match = self._dict_getitem(key)
-
-            if stop_on_first and ratio >= self.cutoff:
-                break
-
-        return best_ratio >= self.cutoff, best_key, best_match, best_ratio
+        pass
 
     def __contains__(self, item: typing.Any):
         return self._search(item, True)[0]
@@ -101,38 +61,12 @@ EXTRA = {}
 
 
 def register_url(asset_url: str):
-    if asset_url:
-        registry = asset_url + "/registry.json"
-        try:
-            contents = urllib.request.urlopen(registry).read()
-            contents = json.loads(contents)
-        except Exception as e:
-            raise e
-        files = {}
-        pinyin_names = set()
-        for name, pinyin in contents["PINYIN_MAP"].items():
-            file_name = contents["FILE_MAP"][pinyin]
-            files[name] = [file_name, "js"]
-            pinyin_names.add(pinyin)
-
-        for key, file_name in contents["FILE_MAP"].items():
-            if key not in pinyin_names:
-                # English names
-                files[key] = [file_name, "js"]
-
-        js_folder_name = contents["JS_FOLDER"]
-        if js_folder_name == "/":
-            js_file_prefix = f"{asset_url}/"
-        else:
-            js_file_prefix = f"{asset_url}/{js_folder_name}/"
-        EXTRA[js_file_prefix] = files
+    pass
 
 
 def register_files(asset_files: dict):
-    if asset_files:
-        FILENAMES.update(asset_files)
+    pass
 
 
 def register_coords(coords: dict):
-    if coords:
-        COORDINATES.update(coords)
+    pass

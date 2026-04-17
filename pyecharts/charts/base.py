@@ -72,24 +72,19 @@ class Base(ChartMixin):
         self._render_cache: dict = dict()
 
     def use_echarts_stat(self):
-        self.js_dependencies.add("echarts-stat")
-        return self
+        pass
 
     def get_chart_id(self) -> str:
-        return self.chart_id
+        pass
 
     def get_options(self) -> dict:
-        return utils.remove_key_with_none_value(self.options)
+        pass
 
     def dump_options(self) -> str:
-        return utils.replace_placeholder(
-            json.dumps(self.get_options(), indent=4, default=default, ignore_nan=True)
-        )
+        pass
 
     def dump_options_with_quotes(self) -> str:
-        return utils.replace_placeholder_with_quotes(
-            json.dumps(self.get_options(), indent=4, default=default, ignore_nan=True)
-        )
+        pass
 
     def render(
         self,
@@ -98,8 +93,7 @@ class Base(ChartMixin):
         env: Optional[Environment] = None,
         **kwargs,
     ) -> str:
-        self._prepare_render()
-        return engine.render(self, path, template_name, env, **kwargs)
+        pass
 
     def render_embed(
         self,
@@ -107,40 +101,17 @@ class Base(ChartMixin):
         env: Optional[Environment] = None,
         **kwargs,
     ) -> str:
-        self._prepare_render()
-        return engine.render_embed(self, template_name, env, **kwargs)
+        pass
 
     def render_notebook(self):
-        self.chart_id = uuid.uuid4().hex
-        self._prepare_render()
-        return engine.render_notebook(
-            self, "nb_jupyter_notebook.html", "nb_jupyter_lab.html"
-        )
+        pass
 
     def _use_theme(self):
-        if self.theme not in ThemeType.BUILTIN_THEMES:
-            self.js_dependencies.add(self.theme)
+        pass
 
     def _prepare_render(self):
-        self.json_contents = self.dump_options()
-        self._use_theme()
-
-        self._render_cache.clear()
-        if self.render_options.get("embed_js"):
-            self._render_cache[
-                "javascript"
-            ] = self.load_javascript().load_javascript_contents()
+        pass
 
 
 def default(o):
-    if isinstance(o, (datetime.date, datetime.datetime)):
-        return o.isoformat()
-    if isinstance(o, utils.JsCode):
-        return (
-            o.replace("\\n|\\t", "").replace(r"\\n", "\n").replace(r"\\t", "\t").js_code
-        )
-    if isinstance(o, BasicOpts):
-        if isinstance(o.opts, Sequence):
-            return [utils.remove_key_with_none_value(item) for item in o.opts]
-        else:
-            return utils.remove_key_with_none_value(o.opts)
+    pass

@@ -52,46 +52,4 @@ class TreeMap(Chart):
         breadcrumb_opts: types.TreeMapBreadcrumb = None,
         emphasis_opts: types.Emphasis = None,
     ):
-        self._append_legend(series_name)
-        self.options.get("series").append(
-            {
-                "type": ChartType.TREEMAP,
-                "name": series_name,
-                "data": data,
-                "left": pos_left,
-                "right": pos_right,
-                "top": pos_top,
-                "width": width,
-                "height": height,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "calendarIndex": calendar_index,
-                "calendarId": calendar_id,
-                "matrixIndex": matrix_index,
-                "matrixId": matrix_id,
-                "bottom": pos_bottom,
-                "squareRatio": square_ratio,
-                "label": label_opts,
-                "upperLabel": upper_label_opts,
-                "leafDepth": leaf_depth,
-                "drillDownIcon": drilldown_icon,
-                "roam": roam,
-                "nodeClick": node_click,
-                "zoomToNodeRatio": zoom_to_node_ratio,
-                "levels": levels,
-                "visualMin": visual_min,
-                "visualMax": visual_max,
-                "visualDimension": visual_dimension,
-                "colorAlpha": color_alpha,
-                "colorSaturation": color_saturation,
-                "colorMappingBy": color_mapping_by,
-                "visibleMin": visible_min,
-                "childrenVisibleMin": children_visible_min,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "breadcrumb": breadcrumb_opts,
-                "emphasis": emphasis_opts,
-            }
-        )
-        return self
+        pass

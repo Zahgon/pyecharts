@@ -8,8 +8,7 @@ class JsCode:
         self.js_code = "--x_x--0_0--" + js_code + "--x_x--0_0--"
 
     def replace(self, pattern: str, repl: str):
-        self.js_code = re.sub(pattern, repl, self.js_code)
-        return self
+        pass
 
 
 class OrderedSet:
@@ -20,41 +19,19 @@ class OrderedSet:
             self.add(a)
 
     def add(self, *items):
-        for item in items:
-            if not self._values.get(item, False):
-                self._values.update({item: True})
-                self.items.append(item)
+        pass
 
 
 def produce_require_dict(js_dependencies, js_host) -> dict:
-    confs, libraries = [], []
-    for name in js_dependencies.items:
-        if name.startswith("https://api.map.baidu.com"):
-            confs.append("'baidu_map_api{}':'{}'".format(len(name), name))
-            libraries.append("'baidu_map_api{}'".format(len(name)))
-        if name.startswith("https://webapi.amap.com"):
-            confs.append("'amap_map_api{}':'{}'".format(len(name), name))
-            libraries.append("'amap_map_api{}'".format(len(name)))
-        if name in FILENAMES:
-            f, _ = FILENAMES[name]
-            confs.append("'{}':'{}{}'".format(name, js_host, f))
-            libraries.append("'{}'".format(name))
-        else:
-            for url, files in EXTRA.items():
-                if name in files:
-                    f, _ = files[name]
-                    confs.append("'{}':'{}{}'".format(name, url, f))
-                    libraries.append("'{}'".format(name))
-                    break
-    return dict(config_items=confs, libraries=libraries)
+    pass
 
 
 def replace_placeholder(html: str) -> str:
-    return re.sub('"?--x_x--0_0--"?', "", html)
+    pass
 
 
 def replace_placeholder_with_quotes(html: str) -> str:
-    return re.sub("--x_x--0_0--", "", html)
+    pass
 
 
 # def _flat(obj):
@@ -68,48 +45,16 @@ def replace_placeholder_with_quotes(html: str) -> str:
 
 
 def _expand(dict_generator):
-    return dict(list(dict_generator))
+    pass
 
 
 def _clean_dict(mydict):
-    for key, value in mydict.items():
-        if value is not None:
-            if isinstance(value, dict):
-                value = _expand(_clean_dict(value))
-
-            elif isinstance(value, (list, tuple, set)):
-                value = list(_clean_array(value))
-
-            # Not elegant, but effective and less code-intrusive.
-            elif type(value).__name__ in ["ndarray", "Series"]:
-                raise ValueError(
-                    "Can't use non-native data structures "
-                    "as axis data to render chart"
-                )
-
-            elif isinstance(value, str) and not value:
-                # delete key with empty string
-                continue
-
-            yield key, value
+    pass
 
 
 def _clean_array(myarray):
-    for value in myarray:
-        if isinstance(value, dict):
-            yield _expand(_clean_dict(value))
-
-        elif isinstance(value, (list, tuple, set)):
-            yield list(_clean_array(value))
-
-        else:
-            yield value
+    pass
 
 
 def remove_key_with_none_value(incoming_dict):
-    if isinstance(incoming_dict, dict):
-        return _expand(_clean_dict(incoming_dict))
-    elif incoming_dict:
-        return incoming_dict
-    else:
-        return None
+    pass

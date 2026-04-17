@@ -19,19 +19,7 @@ class Scatter(RectChart):
     def _parse_data(
         self, y_axis: types.Sequence[types.Union[opts.ScatterItem, dict]]
     ) -> types.Optional[types.Sequence]:
-        if self.options.get("dataset") is not None:
-            return None
-        elif len(self._xaxis_data) == 0:
-            return y_axis
-        elif isinstance(y_axis[0], (opts.ScatterItem, dict)):
-            return y_axis
-        elif isinstance(y_axis[0], types.Sequence):
-            return [
-                list(itertools.chain(list([x]), y))
-                for x, y in zip(self._xaxis_data, y_axis)
-            ]
-        else:
-            return [list(z) for z in zip(self._xaxis_data, y_axis)]
+        pass
 
     def add_yaxis(
         self,
@@ -70,46 +58,4 @@ class Scatter(RectChart):
         emphasis_opts: types.Emphasis = None,
         encode: types.Union[types.JSFunc, dict, None] = None,
     ):
-        self._append_color(color)
-        self._append_legend(series_name)
-
-        data = self._parse_data(y_axis=y_axis)
-
-        self.options.get("series").append(
-            {
-                "type": ChartType.SCATTER,
-                "name": series_name,
-                "colorBy": color_by,
-                "coordinateSystem": coordinate_system,
-                "coordinateSystemUsage": coordinate_system_usage,
-                "coord": coord,
-                "xAxisIndex": xaxis_index,
-                "xAxisId": xaxis_id,
-                "yAxisIndex": yaxis_index,
-                "yAxisId": yaxis_id,
-                "polarIndex": polar_index,
-                "polarId": polar_id,
-                "singleAxisIndex": single_axis_index,
-                "singleAxisId": single_axis_id,
-                "geoIndex": geo_index,
-                "geoId": geo_id,
-                "calendarIndex": calendar_index,
-                "calendarId": calendar_id,
-                "matrixIndex": matrix_index,
-                "matrixId": matrix_id,
-                "symbol": symbol,
-                "symbolSize": symbol_size,
-                "symbolRotate": symbol_rotate,
-                "data": data,
-                "label": label_opts,
-                "silent": is_silent,
-                "markPoint": markpoint_opts,
-                "markLine": markline_opts,
-                "markArea": markarea_opts,
-                "tooltip": tooltip_opts,
-                "itemStyle": itemstyle_opts,
-                "emphasis": emphasis_opts,
-                "encode": encode,
-            }
-        )
-        return self
+        pass
